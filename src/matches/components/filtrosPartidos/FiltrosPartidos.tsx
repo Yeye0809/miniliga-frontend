@@ -15,7 +15,7 @@ interface Props {
 }
 
 const etiquetasFase: Record<FiltroFase, string> = {
-  TODOS: "Todos", GRUPOS: "Grupos", OCTAVOS: "Octavos de final",
+  TODOS: "Todos", LIGA: "Liga", GRUPOS: "Grupos", OCTAVOS: "Octavos de final",
   CUARTOS: "Cuartos de final", SEMIFINAL: "Semifinales", FINAL: "Final",
 };
 const etiquetasEstado: Record<FiltroEstado, string> = {
@@ -23,7 +23,7 @@ const etiquetasEstado: Record<FiltroEstado, string> = {
 };
 
 export default function FiltrosPartidos({ fase, estado, fasesDisponibles, onFaseChange, onEstadoChange }: Props) {
-  const orden: FiltroFase[] = ["TODOS", "GRUPOS", "OCTAVOS", "CUARTOS", "SEMIFINAL", "FINAL"];
+  const orden: FiltroFase[] = ["TODOS", "LIGA", "GRUPOS", "OCTAVOS", "CUARTOS", "SEMIFINAL", "FINAL"];
   return (
     <section className="filtros-partidos" aria-label="Filtros de partidos">
       <div className="filtros-partidos__fila" role="group" aria-label="Filtrar por fase">

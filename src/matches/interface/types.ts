@@ -1,5 +1,5 @@
 export type EstadoPartido = "PENDIENTE" | "FINALIZADO" | "EN_JUEGO";
-export type FasePartido = "GRUPOS" | "OCTAVOS" | "CUARTOS" | "SEMIFINAL" | "FINAL";
+export type FasePartido = "LIGA" | "GRUPOS" | "OCTAVOS" | "CUARTOS" | "SEMIFINAL" | "FINAL";
 
 export interface EquipoPartido {
   id: number | string;
