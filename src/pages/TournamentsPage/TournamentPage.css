@@ -250,8 +250,105 @@ svg {
   align-items: start;
 }
 
+.field + .tournament-configuration {
+  margin-top: 20px;
+}
+
+.tournament-configuration {
+  display: inline-block;
+  width: 100%;
+  vertical-align: top;
+}
+
+.tournament-selects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.team-count-field,
+.modality-field {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.team-count-field .label,
+.modality-field .label {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.team-count-select,
+.modality-select {
+  flex: 0 1 40%;
+  width: 40%;
+  min-width: 0;
+}
+
+.tournament-configuration + .field-row {
+  margin-top: 20px;
+}
+
 .field-row .field + .field {
   margin-top: 0;
+}
+
+.tournament-formats {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tournament-format-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.tournament-formats .label {
+  display: block;
+  padding: 0;
+}
+
+.checkbox-option {
+  display: inline-block;
+  min-height: 28px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.checkbox-option + .checkbox-option {
+  margin-left: 18px;
+}
+
+.checkbox-option input {
+  width: 16px;
+  height: 16px;
+  margin: 0 8px 0 0;
+  accent-color: var(--blue);
+  vertical-align: middle;
+}
+
+.checkbox-option span {
+  vertical-align: middle;
+}
+
+.tournament-format-description {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #d5e8d9;
+  border-left: 3px solid #8bbd96;
+  border-radius: 8px;
+  background: #eff7f0;
+  color: #315f40;
+  font-size: 12px;
+  line-height: 1.45;
 }
 
 .input-wrap {
@@ -394,5 +491,19 @@ svg {
   .field-row {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  .tournament-configuration {
+    width: 100%;
+  }
+
+  .tournament-selects {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .tournament-format-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }

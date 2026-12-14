@@ -6,8 +6,5 @@ export const getTournamentById = async(torneoId: number): Promise<TournamentResp
     const tournament = readMockCollection("tournaments", mockTournaments)
         .find((item) => item.id === torneoId);
 
-    if (!tournament) {
-        throw new Error(`No se encontró el torneo ${torneoId}.`);
-    }
-    return tournament;
+    return response.data;
 }

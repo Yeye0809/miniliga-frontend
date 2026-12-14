@@ -13,6 +13,10 @@ export const mockTournaments: TournamentResponse[] = [
     fechaFin: "2026-11-28",
     activo: true,
     estado: "ACTIVO",
+    cantidadEquipos: 8,
+    modalidad: "futbol-7",
+    faseGruposEliminatorias: true,
+    tipoLiga: false,
   },
   {
     id: 2,
@@ -22,6 +26,10 @@ export const mockTournaments: TournamentResponse[] = [
     fechaFin: "2026-12-10",
     activo: true,
     estado: "ACTIVO",
+    cantidadEquipos: 16,
+    modalidad: "futbol-11",
+    faseGruposEliminatorias: false,
+    tipoLiga: true,
   },
   {
     id: 3,
@@ -31,6 +39,10 @@ export const mockTournaments: TournamentResponse[] = [
     fechaFin: "2026-02-20",
     activo: false,
     estado: "FINALIZADO",
+    cantidadEquipos: 8,
+    modalidad: "futbol-5",
+    faseGruposEliminatorias: true,
+    tipoLiga: false,
   },
 ];
 
