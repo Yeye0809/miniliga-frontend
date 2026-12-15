@@ -5,14 +5,19 @@ interface Props{
 }
 
 export const MatcheItem = ( {matche} : Props) => {
-  const matchDate = new Date(matche.fecha);
-  const dateLabel = matchDate.toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short" });
-  const timeLabel = matchDate.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
+  const matchDate = matche.fecha ? new Date(matche.fecha) : null;
+  const hasValidDate = matchDate !== null && !Number.isNaN(matchDate.getTime());
+  const dateLabel = hasValidDate
+    ? matchDate.toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short" })
+    : "Fecha por confirmar";
+  const timeLabel = hasValidDate
+    ? matchDate.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" })
+    : "";
   return (
     <li className="match-row">
         <div className="match-time">
             <p className="match-date">{dateLabel}</p>
-            <p className="match-hour">{timeLabel}</p>
+            {timeLabel && <p className="match-hour">{timeLabel}</p>}
         </div>
         <div className="match-teams">
             <span className="team">

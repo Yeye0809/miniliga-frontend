@@ -72,6 +72,11 @@ export default function PartidosPageExample() {
     <PartidosPage
       nombreTorneo={tournament?.nombre ?? "Torneo"}
       tipoLiga={tournament?.tipoLiga}
+      onPartidoActualizado={(partidoActualizado) => {
+        setPartidos((actuales) => actuales.map((partido) => (
+          String(partido.id) === String(partidoActualizado.id) ? partidoActualizado : partido
+        )));
+      }}
       puedeIniciar={partidos.length === 0}
       iniciandoPartidos={iniciandoPartidos}
       onIniciarPartidos={iniciarPartidos}

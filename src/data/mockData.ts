@@ -1,6 +1,7 @@
 import type { MatcheResponse } from "../matches/interface/matche-response";
 import type { Partido } from "../matches/interface/types";
 import type { PlayerResponse } from "../player/interfaces/player-interface";
+import type { CoachResponse } from "../coach/interfaces/coach.interface";
 import type { TeamResponse } from "../team/interfaces/team.interface";
 import type { TournamentResponse } from "../tournaments/interfaces/Tournament.response";
 
@@ -68,6 +69,8 @@ export const mockPlayers: PlayerResponse[] = [
   { id: 7, nombre: "David", apellido: "Gómez", telefono: "3007890123", posicion: "MEDIOCAMPISTA", equipo: "San Pedro", goals: 5, shirtNumber: 8, yellowCards: 1, redCards: 0, torneoId: 2 },
   { id: 8, nombre: "Nicolás", apellido: "Díaz", telefono: "3008901234", posicion: "DEFENSA", equipo: "Leones FC", goals: 2, shirtNumber: 3, yellowCards: 1, redCards: 0, torneoId: 2 },
 ];
+
+export const mockCoaches: CoachResponse[] = [];
 
 export const mockMatches: Partido[] = [
   { id: 1, torneoId: 1, grupoId: "A", grupoNombre: "Grupo A", fase: "GRUPOS", local: { id: 1, nombre: "Los del Barrio", color: "#2673ee" }, visitante: { id: 2, nombre: "La 10", color: "#f0b900" }, fechaHora: "2026-10-12T14:00:00", golesLocal: 2, golesVisitante: 1, estado: "FINALIZADO" },

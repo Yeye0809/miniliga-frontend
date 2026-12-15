@@ -11,6 +11,7 @@ import { TopScorersPage } from "./topScorers/components/TopScorersPage/TopScorer
 import { StandingsPage } from "./standings/components/StandingsPage/StandingsPage";
 import { AuthPage } from "./pages/authPage/AuthPage";
 import { TournamentSettingsPage } from "./pages/tournamentSettingsPage/TournamentSettingsPage";
+import { CoachPage } from "./pages/coachPage/CoachPage";
 
 
 export function App(){
@@ -31,6 +32,7 @@ export function App(){
                         <Route index element={<TournamentPanelPage />}/>
                         <Route path="equipos"  element={<TeamPage />}/>
                         <Route path="jugadores" element={<PlayerPage />}/>
+                        <Route path="entrenadores" element={<CoachPage />}/>
                         <Route path="partidos" element={<PartidosPageExample />}/>
                         <Route path="configuracion" element={<TournamentSettingsPage />} />
                     </Route>

@@ -14,6 +14,7 @@ interface Props {
   formatoTorneo?: string;
   grupos: Grupo[];
   partidos: Partido[];
+  onPartidoActualizado: (partido: Partido) => void;
   tipoLiga?: boolean;
   puedeIniciar?: boolean;
   iniciandoPartidos?: boolean;
@@ -24,7 +25,7 @@ interface Props {
 }
 
 const ordenFases: FasePartido[] = ["OCTAVOS", "CUARTOS", "SEMIFINAL", "FINAL"];
-export default function PartidosPage({ nombreTorneo, formatoTorneo, grupos, partidos, tipoLiga = false, puedeIniciar = false, iniciandoPartidos = false, onIniciarPartidos, actionError = null, cargando = false, error = null }: Props) {
+export default function PartidosPage({ nombreTorneo, formatoTorneo, grupos, partidos, onPartidoActualizado, tipoLiga = false, puedeIniciar = false, iniciandoPartidos = false, onIniciarPartidos, actionError = null, cargando = false, error = null }: Props) {
   const [fase, setFase] = useState<FiltroFase>("TODOS");
   const [estado, setEstado] = useState<FiltroEstado>("TODOS");
 
@@ -73,13 +74,13 @@ export default function PartidosPage({ nombreTorneo, formatoTorneo, grupos, part
 
       {partidosFiltrados.length === 0 ? <div className="partidos-page__mensaje">{partidos.length === 0 ? "Aún no se han iniciado los partidos de este torneo." : "No hay partidos para los filtros seleccionados."}</div> : <div className="partidos-page__contenido">
         {partidosLiga && <div className="partidos-page__lista">
-          {partidosFiltrados.map((partido) => <PartidoItem key={partido.id} partido={partido} />)}
+          {partidosFiltrados.map((partido) => <PartidoItem key={partido.id} partido={partido} onPartidoActualizado={onPartidoActualizado} />)}
         </div>}
         {partidosGrupos && grupos.filter((grupo) => partidosFiltrados.some((partido) => partido.fase === "GRUPOS" && (partido.grupoId === grupo.id || partido.grupoNombre === grupo.nombre))).map((grupo) => {
           const deEsteGrupo = partidosFiltrados.filter((partido) => partido.fase === "GRUPOS" && (partido.grupoId === grupo.id || partido.grupoNombre === grupo.nombre));
-          return <GrupoPartidos key={grupo.id} grupo={grupo} partidos={deEsteGrupo} />;
+          return <GrupoPartidos key={grupo.id} grupo={grupo} partidos={deEsteGrupo} onPartidoActualizado={onPartidoActualizado} />;
         })}
-        {partidosEliminatorias && ordenFases.filter((faseEliminatoria) => partidosFiltrados.some((partido) => partido.fase === faseEliminatoria)).map((faseEliminatoria) => <FaseEliminatoria key={faseEliminatoria} fase={faseEliminatoria} partidos={partidosFiltrados.filter((partido) => partido.fase === faseEliminatoria)} />)}
+        {partidosEliminatorias && ordenFases.filter((faseEliminatoria) => partidosFiltrados.some((partido) => partido.fase === faseEliminatoria)).map((faseEliminatoria) => <FaseEliminatoria key={faseEliminatoria} fase={faseEliminatoria} partidos={partidosFiltrados.filter((partido) => partido.fase === faseEliminatoria)} onPartidoActualizado={onPartidoActualizado} />)}
       </div>}
     </>}
   </main>);

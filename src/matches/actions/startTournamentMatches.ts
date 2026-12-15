@@ -33,24 +33,10 @@ function obtenerRondas(equipos: TeamResponse[]): Array<Array<[TeamResponse, Team
   return rondas;
 }
 
-function fechaDeRonda(torneo: TournamentResponse, ronda: number, totalRondas: number): string {
-  const inicio = new Date(`${torneo.fechaInicio}T00:00:00Z`);
-  const fin = new Date(`${torneo.fechaFin}T00:00:00Z`);
-  if (Number.isNaN(inicio.getTime()) || Number.isNaN(fin.getTime()) || fin < inicio) {
-    throw new Error("Las fechas del torneo no son válidas.");
-  }
-
-  const diasDisponibles = Math.floor((fin.getTime() - inicio.getTime()) / 86_400_000);
-  const desplazamiento = totalRondas < 2 ? 0 : Math.round((ronda * diasDisponibles) / (totalRondas - 1));
-  inicio.setUTCDate(inicio.getUTCDate() + desplazamiento);
-  return `${inicio.toISOString().slice(0, 10)}T14:00:00`;
-}
-
 function crearPartido(
   partido: [TeamResponse, TeamResponse],
   torneoId: number,
   fase: FasePartido,
-  fechaHora: string,
   grupo?: { id: string; nombre: string },
 ): Omit<Partido, "id"> {
   const convertirEquipo = (equipo: TeamResponse): EquipoPartido => ({
@@ -64,7 +50,7 @@ function crearPartido(
     fase,
     local: convertirEquipo(partido[0]),
     visitante: convertirEquipo(partido[1]),
-    fechaHora,
+    fechaHora: "",
     estado: "PENDIENTE",
   };
 }
@@ -99,21 +85,18 @@ export async function startTournamentMatches(
       grupo.rondas = obtenerRondas(grupo.equipos);
     });
 
-    const totalRondas = grupos[0]?.rondas.length ?? 0;
     grupos.forEach((grupo) => {
-      grupo.rondas.forEach((partidosRonda, ronda) => {
-        const fechaHora = fechaDeRonda(torneo, ronda, totalRondas);
+      grupo.rondas.forEach((partidosRonda) => {
         partidosRonda.forEach((partido) => {
-          nuevosPartidos.push(crearPartido(partido, torneo.id, "GRUPOS", fechaHora, grupo));
+          nuevosPartidos.push(crearPartido(partido, torneo.id, "GRUPOS", grupo));
         });
       });
     });
   } else {
     const rondas = obtenerRondas(equipos);
-    rondas.forEach((partidosRonda, ronda) => {
-      const fechaHora = fechaDeRonda(torneo, ronda, rondas.length);
+    rondas.forEach((partidosRonda) => {
       partidosRonda.forEach((partido) => {
-        nuevosPartidos.push(crearPartido(partido, torneo.id, "LIGA", fechaHora));
+        nuevosPartidos.push(crearPartido(partido, torneo.id, "LIGA"));
       });
     });
   }

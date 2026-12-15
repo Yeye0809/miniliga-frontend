@@ -19,6 +19,8 @@ export interface Partido {
   fechaHora: string;
   golesLocal?: number | null;
   golesVisitante?: number | null;
+  goleadoresLocal?: number[];
+  goleadoresVisitante?: number[];
   estado: EstadoPartido;
 }
 

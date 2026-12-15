@@ -49,6 +49,10 @@ export function SideBar(){
                 <svg className="nav-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.3" stroke="currentColor" strokeWidth="1.7"/><path d="M5 20c0-3.6 3.1-6.3 7-6.3s7 2.7 7 6.3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>
                 <span>Jugadores</span>
             </NavLink>
+            <NavLink to="entrenadores" className="nav-item" onClick={closeSidebar}>
+                <svg className="nav-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7" r="3.2" stroke="currentColor" strokeWidth="1.7"/><path d="M5 20v-1a7 7 0 0 1 14 0v1M8 13l4 3 4-3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                <span>Entrenadores</span>
+            </NavLink>
             <a href="#" className="nav-item" onClick={closeSidebar}>
                 <svg className="nav-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.7"/><path d="M12 11v5.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/><circle cx="12" cy="8" r="0.9" fill="currentColor"/></svg>
                 <span>Información</span>

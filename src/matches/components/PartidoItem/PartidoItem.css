@@ -1,4 +1,4 @@
-.partido-item { display:grid; grid-template-columns: minmax(105px,.8fr) minmax(120px,1.25fr) 76px minmax(120px,1.25fr) 100px; align-items:center; gap:12px; min-height:50px; padding:9px 12px; border-top:1px solid #edf1f6; }
+.partido-item { display:grid; grid-template-columns: minmax(105px,.8fr) minmax(120px,1.25fr) 76px minmax(120px,1.25fr) 110px; align-items:center; gap:12px; min-height:50px; padding:9px 12px; border-top:1px solid #edf1f6; }
 .partido-item__fecha { display:flex; flex-direction:column; gap:3px; color:#7187a7; font-size:11px; line-height:1.25; }
 .partido-item__equipo { display:flex; align-items:center; gap:10px; min-width:0; color:#254263; font-size:12px; }
 .partido-item__escudo { flex:0 0 23px; width:23px; height:27px; object-fit:contain; }
@@ -9,5 +9,12 @@
 .partido-item__estado--finalizado { color:#07964a; background:#dcf9e9; }
 .partido-item__estado--pendiente { color:#7187a7; background:#edf2f8; }
 .partido-item__estado--en_juego { color:#8a5a00; background:#fff1c7; }
-@media(max-width:800px) { .partido-item { grid-template-columns:75px minmax(95px,1fr) 56px minmax(95px,1fr); gap:8px; } .partido-item__estado { grid-column:2 / -1; justify-self:end; margin-top:-4px; } }
+.partido-item__acciones { display:flex; flex-direction:column; align-items:flex-end; gap:5px; }
+.partido-item__editar { padding:4px 9px; border:1px solid #dce5ef; border-radius:6px; background:#fff; color:#2673ee; font:inherit; font-size:11px; font-weight:700; cursor:pointer; }
+.partido-item__editar:hover { background:#f2f7ff; }
+.partido-item__finalizar { padding:4px 9px; border:1px solid #15803d; border-radius:6px; background:#15803d; color:#fff; font:inherit; font-size:11px; font-weight:700; cursor:pointer; }
+.partido-item__finalizar:hover:not(:disabled) { background:#166534; }
+.partido-item__finalizar:disabled { cursor:wait; opacity:.65; }
+.partido-item__error { grid-column:1 / -1; margin:0; color:#b42318; font-size:12px; text-align:right; }
+@media(max-width:800px) { .partido-item { grid-template-columns:75px minmax(95px,1fr) 56px minmax(95px,1fr); gap:8px; } .partido-item__acciones { grid-column:2 / -1; flex-direction:row; align-items:center; justify-self:end; margin-top:-4px; } }
 @media(max-width:480px) { .partido-item { grid-template-columns:58px minmax(0,1fr) 52px minmax(0,1fr); gap:5px; padding:10px 6px; } .partido-item__fecha { font-size:10px; } .partido-item__equipo { gap:5px; font-size:11px; } .partido-item__escudo { flex-basis:18px; width:18px; height:22px; } .partido-item__estado { font-size:9px; min-width:75px; } }
