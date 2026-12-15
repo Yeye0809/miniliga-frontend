@@ -49,6 +49,26 @@
   background: var(--green-hover);
 }
 
+.add-team-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.add-team-btn:disabled:hover {
+  background: var(--green);
+}
+
+.team-limit-status {
+  margin: -12px 0 18px;
+  color: var(--text-gray);
+  font-size: 13px;
+}
+
+.team-limit-status--locked {
+  color: #b42318;
+}
+
 /* ===================================
    SEARCH BAR
 =================================== */

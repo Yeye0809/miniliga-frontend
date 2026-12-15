@@ -16,7 +16,7 @@ export const MatchesCard = ({matches} : Props) => {
 
         <ul className="match-list">
           {
-            matches.map( matche => (
+            matches.slice(0, 4).map( matche => (
               <MatcheItem key={matche.idPartido} matche={matche}/>
             ))
           }
