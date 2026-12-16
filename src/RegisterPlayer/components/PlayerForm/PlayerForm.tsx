@@ -4,8 +4,8 @@ import {FormActions} from "../FormActions/FormActions";
 import "./PlayerForm.css";
 import { BallIcon, PhoneIcon, ShieldIcon, ShirtIcon } from "../icons/Icons";
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
-import type { PlayerRequest } from "../../../player/interfaces/player-interface";
-import { createPlayer } from "../../actions/playerServices";
+import type { PlayerRequest, PlayerResponse } from "../../../player/interfaces/player-interface";
+import { createPlayer, updatePlayer } from "../../actions/playerServices";
 import { useTournament } from "../../../context/useTournament";
 
 const POSITIONS = ["PORTERO", "DEFENSA", "MEDIOCAMPISTA", "DELANTERO"];
@@ -13,6 +13,7 @@ const POSITIONS = ["PORTERO", "DEFENSA", "MEDIOCAMPISTA", "DELANTERO"];
 interface Prosp{
   onClose : ()=> void;
   torneoId: number;
+  player?: PlayerResponse;
 }
 
 const inititalData : PlayerRequest = {
@@ -25,10 +26,18 @@ const inititalData : PlayerRequest = {
   };
 
 
-export const PlayerForm = ({onClose, torneoId} :Prosp)=> {
+export const PlayerForm = ({onClose, torneoId, player} :Prosp)=> {
 
   const {teams, setPlayers, reLoadTeams} = useTournament();
-  const [formData, setFormData] = useState<PlayerRequest>(inititalData);
+  const [formData, setFormData] = useState<PlayerRequest>(() => player ? {
+    nombre: player.nombre,
+    apellido: player.apellido,
+    telefono: player.telefono,
+    equipo: player.equipo,
+    posicion: player.posicion,
+    shirtNumber: String(player.shirtNumber ?? ""),
+    torneoId,
+  } : inititalData);
   const [error, setError] = useState("");
 
 
@@ -43,12 +52,19 @@ export const PlayerForm = ({onClose, torneoId} :Prosp)=> {
       e.preventDefault();
       setError("");
       try {
-        const playerCreated = await createPlayer({ ...formData, torneoId });
-        setPlayers((playersPrev) => [...playersPrev, playerCreated]);
-        setFormData(inititalData);
+        if (player) {
+          const playerUpdated = await updatePlayer(player.id, torneoId, formData);
+          setPlayers((playersCurrent) => playersCurrent.map((current) => (
+            current.id === playerUpdated.id ? playerUpdated : current
+          )));
+        } else {
+          const playerCreated = await createPlayer({ ...formData, torneoId });
+          setPlayers((playersPrev) => [...playersPrev, playerCreated]);
+          setFormData(inititalData);
+        }
         onClose();
       } catch (createError) {
-        setError(createError instanceof Error ? createError.message : "No se pudo agregar el jugador.");
+        setError(createError instanceof Error ? createError.message : "No se pudo guardar el jugador.");
       }
   }
 
@@ -88,17 +104,21 @@ export const PlayerForm = ({onClose, torneoId} :Prosp)=> {
         icon={<BallIcon />}
       />
 
-      <FormSelect
-        label="Equipo"
-        placeholder="Selecciona un equipo"
-        options={teams}
-        getValue={(team) => team.nombre}
-        getLabel={(team) => team.nombre}
-        onChange={handleChange}
-        value={formData.equipo}
-        name="equipo"
-        icon={<ShieldIcon />}
-      />
+      {player ? (
+        <p className="player-formData-team">Equipo asignado: <strong>{player.equipo}</strong></p>
+      ) : (
+        <FormSelect
+          label="Equipo"
+          placeholder="Selecciona un equipo"
+          options={teams}
+          getValue={(team) => team.nombre}
+          getLabel={(team) => team.nombre}
+          onChange={handleChange}
+          value={formData.equipo}
+          name="equipo"
+          icon={<ShieldIcon />}
+        />
+      )}
 
       <FormInput
         label="N° camiseta"
@@ -110,7 +130,7 @@ export const PlayerForm = ({onClose, torneoId} :Prosp)=> {
         onChange={handleChange}
       />
 
-      <FormActions onClose={onClose} />
+      <FormActions onClose={onClose} submitLabel={player ? "Guardar cambios" : "Guardar"} />
       {error && <p role="alert">{error}</p>}
     </form>
   );

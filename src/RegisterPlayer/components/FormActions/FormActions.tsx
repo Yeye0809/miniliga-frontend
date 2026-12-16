@@ -2,10 +2,10 @@ import "./FormActions.css";
 
 interface Props{
   onClose: ()=> void;
-
+  submitLabel?: string;
 }
 
-export const FormActions = ({onClose} : Props) => {
+export const FormActions = ({onClose, submitLabel = "Guardar"} : Props) => {
   return (
     <div className="form-actions-bar">
       <button 
@@ -20,7 +20,7 @@ export const FormActions = ({onClose} : Props) => {
         className="form-actions-button form-actions-button--save"
        
       >
-        Guardar
+        {submitLabel}
       </button>
     </div>
   );

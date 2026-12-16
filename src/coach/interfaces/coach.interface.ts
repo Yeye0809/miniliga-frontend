@@ -8,6 +8,7 @@ export interface CoachResponse {
   equipoId: number;
   equipo: string;
   torneoId: number;
+  activo?: boolean;
 }
 
 export type CoachRequest = Omit<CoachResponse, "id">;

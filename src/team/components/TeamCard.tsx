@@ -3,12 +3,13 @@ import type { TeamResponse } from "../interfaces/team.interface"
 interface TeamProps{
     team: TeamResponse;
     playerCount: number;
+    onSelect: (team: TeamResponse) => void;
 }
 
 
-export function EquipoCard({team, playerCount} : TeamProps){
+export function EquipoCard({team, playerCount, onSelect} : TeamProps){
     return(
-        <div className="team-card">
+        <button type="button" className="team-card" onClick={() => onSelect(team)} aria-label={`Ver detalles del equipo ${team.nombre}`}>
             <div className="team-logo">
             <svg viewBox="0 0 100 110" width="70" height="77">
                 <path d="M50 4 L92 18 V52 C92 82 74 100 50 108 C26 100 8 82 8 52 V18 Z" fill="#1e3a5f" stroke="#16283f" strokeWidth="2"/>
@@ -25,6 +26,6 @@ export function EquipoCard({team, playerCount} : TeamProps){
             <h3 className="team-name">{team.nombre}</h3>
             <p className="team-group">{team.entrenador ? `Entrenador: ${team.entrenador}` : "Equipo inscrito"}</p>
             <p className="team-players">{playerCount} jugadores</p>
-        </div>
+        </button>
     )
 }

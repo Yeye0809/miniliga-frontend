@@ -5,7 +5,7 @@ import type {
 } from "../../tournaments/interfaces/Tournament.response";
 import { useNavigate } from "react-router-dom";
 import { useTournament } from "../../context/useTournament";
-import { deleteTournament } from "../../tournaments/actions/deleteTournament";
+import { deactivateTournament } from "../../tournaments/actions/deactivateTournament";
 import "./TournamentSettingsPage.css";
 
 const STATUS_OPTIONS: {
@@ -40,7 +40,7 @@ const EMPTY_FORM: TournamentUpdateRequest = {
 
 export function TournamentSettingsPage() {
   const [formData, setFormData] = useState<TournamentUpdateRequest>(EMPTY_FORM);
-  const [eliminando, setEliminando] = useState(false);
+  const [desactivando, setDesactivando] = useState(false);
   const [errorEliminacion, setErrorEliminacion] = useState<string | null>(null);
   const navigate = useNavigate();
   const { torneoId } = useTournament();
@@ -75,20 +75,20 @@ export function TournamentSettingsPage() {
     event.preventDefault();
   }
 
-  async function handleDeleteTournament() {
-    if (!window.confirm("¿Estás seguro de que deseas eliminar este torneo? También se eliminarán sus equipos, jugadores y partidos. Esta acción no se puede deshacer.")) {
+  async function handleDeactivateTournament() {
+    if (!window.confirm("¿Eliminar este torneo? Se conservarán el torneo y sus datos asociados, pero dejará de aparecer entre los torneos activos.")) {
       return;
     }
 
-    setEliminando(true);
+    setDesactivando(true);
     setErrorEliminacion(null);
     try {
-      await deleteTournament(torneoId);
+      await deactivateTournament(torneoId);
       navigate("/torneos", { replace: true });
-    } catch (deleteError: unknown) {
-      setErrorEliminacion(deleteError instanceof Error ? deleteError.message : "No se pudo eliminar el torneo.");
+    } catch (deactivationError: unknown) {
+      setErrorEliminacion(deactivationError instanceof Error ? deactivationError.message : "No se pudo desactivar el torneo.");
     } finally {
-      setEliminando(false);
+      setDesactivando(false);
     }
   }
 
@@ -207,15 +207,15 @@ export function TournamentSettingsPage() {
         <section className="tournament-settings__danger-zone" aria-labelledby="tournament-delete-title">
           <div>
             <h2 id="tournament-delete-title">Eliminar torneo</h2>
-            <p>Se eliminarán también los equipos, jugadores y partidos asociados.</p>
+            <p>El torneo dejará de aparecer entre los activos. Se conservarán sus datos y los registros asociados.</p>
           </div>
           <button
             className="tournament-settings__button tournament-settings__button--delete"
             type="button"
-            onClick={handleDeleteTournament}
-            disabled={eliminando}
+            onClick={handleDeactivateTournament}
+            disabled={desactivando}
           >
-            {eliminando ? "Eliminando…" : "Eliminar torneo"}
+            {desactivando ? "Procesando…" : "Eliminar torneo"}
           </button>
           {errorEliminacion && <p className="tournament-settings__delete-error" role="alert">{errorEliminacion}</p>}
         </section>

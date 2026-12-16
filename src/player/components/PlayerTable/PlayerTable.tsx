@@ -3,16 +3,20 @@ import { PlayerRow } from "../PlayerRow/PlayerRow";
 import './PlayerTable.css';
 import { useEffect, useState } from "react";
 import { useTournament } from "../../../context/useTournament";
+import { deactivatePlayer } from "../../actions/managePlayer";
+import type { PlayerResponse } from "../../interfaces/player-interface";
 
 interface PlayerTableProps {
   search: string;
   teamFilter: string;
+  onEdit: (player: PlayerResponse) => void;
 }
 
-export const PlayerTable = ({ search, teamFilter }: PlayerTableProps) => {
+export const PlayerTable = ({ search, teamFilter, onEdit }: PlayerTableProps) => {
 
-  const {players, reLoadPlayers, torneoId} = useTournament();
+  const {players, reLoadPlayers, setPlayers, torneoId} = useTournament();
   const [error, setError] = useState("");
+  const [deactivatingPlayerId, setDeactivatingPlayerId] = useState<number | null>(null);
 
    useEffect(()=>{ 
       let active = true;
@@ -22,9 +26,27 @@ export const PlayerTable = ({ search, teamFilter }: PlayerTableProps) => {
       return () => { active = false; };
     },[torneoId, reLoadPlayers]);
 
+    async function handleDeactivate(player: PlayerResponse) {
+      if (!window.confirm(`¿Eliminar a ${player.nombre} ${player.apellido}? Se conservarán sus datos, pero dejará de aparecer entre los jugadores activos.`)) {
+        return;
+      }
+
+      setError("");
+      setDeactivatingPlayerId(player.id);
+      try {
+        await deactivatePlayer(player.id, torneoId);
+        setPlayers((currentPlayers) => currentPlayers.filter((currentPlayer) => currentPlayer.id !== player.id));
+      } catch (deactivateError: unknown) {
+        setError(deactivateError instanceof Error ? deactivateError.message : "No se pudo desactivar el jugador.");
+      } finally {
+        setDeactivatingPlayerId(null);
+      }
+    }
+
     const filteredPlayers = players.filter((player) => {
       const searchable = `${player.nombre} ${player.apellido} ${player.telefono}`.toLowerCase();
-      return searchable.includes(search.toLowerCase())
+      return player.activo !== false
+        && searchable.includes(search.toLowerCase())
         && (!teamFilter || player.equipo === teamFilter);
     });
 
@@ -51,7 +73,13 @@ export const PlayerTable = ({ search, teamFilter }: PlayerTableProps) => {
           </thead>
           <tbody>
             {filteredPlayers.map((player) => (
-              <PlayerRow key={player.id} playerProps={player} />
+              <PlayerRow
+                key={player.id}
+                playerProps={player}
+                onDeactivate={handleDeactivate}
+                onEdit={onEdit}
+                deactivating={deactivatingPlayerId === player.id}
+              />
             ))}
           </tbody>
         </table>

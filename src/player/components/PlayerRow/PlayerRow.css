@@ -34,8 +34,40 @@
 }
 
 .player-row__cell--actions {
-  width: 48px;
+  width: 150px;
   text-align: center;
+}
+
+.player-row__actions {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.player-row__edit-button,
+.player-row__delete-button {
+  min-height: 32px;
+  padding: 0 9px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.player-row__edit-button {
+  border: 1px solid #1d5fd0;
+  background: #fff;
+  color: #1d5fd0;
+}
+
+.player-row__edit-button:hover:not(:disabled) {
+  background: #eff6ff;
+}
+
+.player-row__edit-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
 }
 
 .player-row__name {
@@ -76,19 +108,17 @@
 .player-row__position--midfielder { background: #fdf0c4; color: #a16207; }
 .player-row__position--forward { background: #fde0e8; color: #d6336c; }
 
-.player-row__menu-button {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--color-navy);
-  cursor: pointer;
+.player-row__delete-button {
+  border: 1px solid #b42318;
+  background: #fff;
+  color: #b42318;
 }
 
-.player-row__menu-button:hover {
-  background: var(--color-page-bg);
+.player-row__delete-button:hover:not(:disabled) {
+  background: #fff1f0;
+}
+
+.player-row__delete-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
 }

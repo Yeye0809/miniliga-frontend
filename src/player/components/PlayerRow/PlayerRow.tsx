@@ -10,10 +10,13 @@ const positionClass  = {
 };
 
 interface PlayerProps {
-  playerProps : PlayerResponse
+  playerProps: PlayerResponse;
+  onDeactivate: (player: PlayerResponse) => void;
+  onEdit: (player: PlayerResponse) => void;
+  deactivating: boolean;
 }
 
-export const PlayerRow = ( {playerProps}  : PlayerProps) => {
+export const PlayerRow = ({ playerProps, onDeactivate, onEdit, deactivating }: PlayerProps) => {
 
   const {
     nombre,
@@ -52,13 +55,19 @@ export const PlayerRow = ( {playerProps}  : PlayerProps) => {
       <td className={`player-row__cell player-row__cell--number${yellowClass}`}>{yellowCards}</td>
       <td className={`player-row__cell player-row__cell--number${redClass}`}>{redCards}</td>
       <td className="player-row__cell player-row__cell--actions">
-        <button type="button" className="player-row__menu-button" aria-label="Acciones del jugador">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-            <circle cx="12" cy="5" r="1.6" />
-            <circle cx="12" cy="12" r="1.6" />
-            <circle cx="12" cy="19" r="1.6" />
-          </svg>
-        </button>
+        <div className="player-row__actions">
+          <button type="button" className="player-row__edit-button" onClick={() => onEdit(playerProps)} disabled={deactivating}>
+            Editar
+          </button>
+          <button
+            type="button"
+            className="player-row__delete-button"
+            onClick={() => onDeactivate(playerProps)}
+            disabled={deactivating}
+          >
+            {deactivating ? "Eliminando…" : "Eliminar"}
+          </button>
+        </div>
       </td>
     </tr>
   )

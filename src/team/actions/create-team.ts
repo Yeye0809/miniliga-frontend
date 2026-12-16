@@ -11,14 +11,15 @@ export const createTeam = async ( teamData : TeamRequest)  => {
         throw new Error("No se puede crear un equipo para un torneo inexistente.");
     }
     const tournamentTeams = teams.filter((team) => Number(team.torneo) === teamData.torneo);
+    const equiposActivos = tournamentTeams.filter((team) => team.activo !== false);
     if (readMockCollection("matches", mockMatches).some((match) => match.torneoId === teamData.torneo)) {
         throw new Error("No se pueden agregar equipos después de iniciar los partidos.");
     }
-    if (tournamentTeams.length >= tournament.cantidadEquipos) {
+    if (equiposActivos.length >= tournament.cantidadEquipos) {
         throw new Error(`Este torneo ya tiene el máximo de ${tournament.cantidadEquipos} equipos.`);
     }
     if (tournamentTeams.some((team) =>
-        team.nombre.toLowerCase() === teamData.nombre.trim().toLowerCase()
+        team.nombre.toLocaleLowerCase() === teamData.nombre.trim().toLocaleLowerCase()
     )) {
         throw new Error("Ya existe un equipo con ese nombre en este torneo.");
     }
@@ -27,6 +28,7 @@ export const createTeam = async ( teamData : TeamRequest)  => {
         id: nextMockId(teams),
         nombre: teamData.nombre.trim(),
         torneo: String(teamData.torneo),
+        activo: true,
     };
     writeMockCollection("teams", [...teams, createdTeam]);
     return createdTeam;

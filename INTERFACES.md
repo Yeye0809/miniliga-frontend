@@ -8,7 +8,7 @@ Documento de consulta independiente: no se importa desde el código ni participa
 
 ### Entrenadores — `src/coach/interfaces/coach.interface.ts`
 
-`CoachResponse` representa un entrenador registrado y su asociación a un único equipo y torneo.
+`CoachResponse` representa un entrenador registrado y su asociación a un único equipo y torneo. Si `activo` falta en datos existentes, se considera activo.
 
 | Campo | Tipo |
 |---|---|
@@ -21,6 +21,7 @@ Documento de consulta independiente: no se importa desde el código ni participa
 | `equipoId` | `number` |
 | `equipo` | `string` |
 | `torneoId` | `number` |
+| `activo` | `boolean` (opcional) |
 
 `CoachRequest` es el tipo de datos enviado al crear un entrenador: contiene todos los campos de `CoachResponse` excepto `id` (`Omit<CoachResponse, "id">`).
 
@@ -28,7 +29,7 @@ Documento de consulta independiente: no se importa desde el código ni participa
 
 `Position` es una unión de valores: `"PORTERO" | "DEFENSA" | "MEDIOCAMPISTA" | "DELANTERO"`.
 
-`PlayerResponse` representa un jugador registrado.
+`PlayerResponse` representa un jugador registrado. Si `activo` falta en datos existentes, se considera activo.
 
 | Campo | Tipo |
 |---|---|
@@ -43,6 +44,7 @@ Documento de consulta independiente: no se importa desde el código ni participa
 | `yellowCards` | `number` (opcional) |
 | `redCards` | `number` (opcional) |
 | `torneoId` | `number` (opcional) |
+| `activo` | `boolean` (opcional) |
 
 `PlayerRequest` describe los datos del formulario de registro:
 
@@ -65,6 +67,7 @@ Documento de consulta independiente: no se importa desde el código ni participa
 | `id` | `number` |
 | `nombre` | `string` |
 | `torneo` | `string` |
+| `activo` | `boolean` (opcional; si falta, el equipo se considera activo) |
 | `entrenador` | `string` (opcional) |
 | `jugadores` | `string[]` (opcional) |
 
@@ -196,18 +199,18 @@ Estas interfaces describen propiedades de componentes React o datos temporales d
 |---|---|---|
 | `FormInputProps` | `src/RegisterPlayer/components/FormInput/FormInput.tsx`; propiedades del campo reutilizable. | `label: string`, `placeholder?: string`, `type?: string`, `icon?: ReactNode`, `id?: string`, `name?: string`, `onChange: (e: ChangeEvent<HTMLInputElement>) => void`, `value: string`. |
 | `FormSelectProps<T>` | `src/RegisterPlayer/components/PlayerSelect/FormSelect.tsx`; propiedades del selector genérico. | `label: string`, `placeholder?: string`, `options: T[]`, `getValue: (option: T) => string \| number`, `getLabel: (option: T) => string`, `onChange: (e: ChangeEvent<HTMLSelectElement>) => void`, `value: string`, `icon?: ReactNode`, `id?: string`, `name?: string`. |
-| `Props` de `FormActions` | `src/RegisterPlayer/components/FormActions/FormActions.tsx`; acciones del formulario. | `onClose: () => void`. |
-| `Prosp` | `src/RegisterPlayer/components/PlayerForm/PlayerForm.tsx`; propiedades del formulario de jugador. | `onClose: () => void`, `torneoId: number`. |
-| `Props` de `PlayerModal` | `src/RegisterPlayer/components/PlayerModal/PlayerModal.tsx`; propiedades del modal de registro. | `onClose: () => void`, `torneoId: number`. |
+| `Props` de `FormActions` | `src/RegisterPlayer/components/FormActions/FormActions.tsx`; acciones del formulario. | `onClose: () => void`, `submitLabel?: string`. |
+| `Prosp` | `src/RegisterPlayer/components/PlayerForm/PlayerForm.tsx`; propiedades del formulario de jugador. | `onClose: () => void`, `torneoId: number`, `player?: PlayerResponse`. |
+| `Props` de `PlayerModal` | `src/RegisterPlayer/components/PlayerModal/PlayerModal.tsx`; propiedades del modal de jugador. | `onClose: () => void`, `torneoId: number`, `player?: PlayerResponse`. |
 
 ### Listado de jugadores y equipos
 
 | Interfaz | Pertenece a | Campos |
 |---|---|---|
 | `Props` de `PlayerHeader` | `src/player/components/playerHeader/PlayerHeader.tsx`; cabecera de jugadores. | `onOpen: () => void`. |
-| `PlayerProps` | `src/player/components/PlayerRow/PlayerRow.tsx`; datos de la fila. | `playerProps: PlayerResponse`. |
+| `PlayerProps` | `src/player/components/PlayerRow/PlayerRow.tsx`; datos y acciones de la fila. | `playerProps: PlayerResponse`, `onDeactivate: (player: PlayerResponse) => void`, `onEdit: (player: PlayerResponse) => void`, `deactivating: boolean`. |
 | `PlayerSearchProps` | `src/player/components/playerSearch/PlayerSearch.tsx`; búsqueda de jugadores. | `value: string`, `onChange: (value: string) => void`. |
-| `PlayerTableProps` | `src/player/components/PlayerTable/PlayerTable.tsx`; criterios del listado. | `search: string`, `teamFilter: string`. |
+| `PlayerTableProps` | `src/player/components/PlayerTable/PlayerTable.tsx`; criterios del listado y callback de edición. | `search: string`, `teamFilter: string`, `onEdit: (player: PlayerResponse) => void`. |
 | `TeamFilterProps` | `src/player/components/teamFilter/TeamFilter.tsx`; filtro reutilizable por equipo. | `teams: TeamResponse[]`, `value: string`, `onChange: (value: string) => void`. |
 | `TeamProps` | `src/team/components/TeamCard.tsx`; propiedades de tarjeta de equipo. | `team: TeamResponse`, `playerCount: number`. |
 | `TeamsProps` | `src/team/components/TeamGrid.tsx`; datos de la cuadrícula. | `teams: TeamResponse[]`, `players: PlayerResponse[]`. |

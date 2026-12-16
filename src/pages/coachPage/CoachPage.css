@@ -148,6 +148,33 @@
 .coaches-table__empty { padding: 32px !important; color: var(--coaches-muted) !important; text-align: center; }
 .coaches-page__message { padding: 26px; color: var(--coaches-muted); text-align: center; }
 .coaches-page__error { color: #b42318; }
+.coaches-table__actions {
+  display: flex;
+  gap: 6px;
+}
+.coaches-table__edit,
+.coaches-table__delete {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.coaches-table__edit {
+  border: 1px solid #1d5fd0;
+  color: #1d5fd0;
+}
+.coaches-table__edit:hover:not(:disabled) { background: #eff6ff; }
+.coaches-table__delete {
+  border: 1px solid #b42318;
+  color: #b42318;
+}
+.coaches-table__delete:hover:not(:disabled) { background: #fff1f0; }
+.coaches-table__edit:disabled,
+.coaches-table__delete:disabled { cursor: wait; opacity: .6; }
 
 .coach-modal-overlay {
   position: fixed;

@@ -1,12 +1,14 @@
 import {PlayerForm} from "../PlayerForm/PlayerForm";
 import "./PlayerModal.css";
+import type { PlayerResponse } from "../../../player/interfaces/player-interface";
 
 interface Props{
   onClose: () => void;
   torneoId: number;
+  player?: PlayerResponse;
 }
 
-export const PlayerModal = ({onClose, torneoId}: Props) => {
+export const PlayerModal = ({onClose, torneoId, player}: Props) => {
   return (
     <div className="player-modal-overlay">
       <div
@@ -33,7 +35,7 @@ export const PlayerModal = ({onClose, torneoId}: Props) => {
           </svg>
 
           <h2 id="player-modal-title" className="player-modal-title">
-            Agregar jugador
+            {player ? "Editar jugador" : "Agregar jugador"}
           </h2>
 
           <button 
@@ -57,11 +59,11 @@ export const PlayerModal = ({onClose, torneoId}: Props) => {
           </button>
 
           <p className="player-modal-subtitle">
-            Completa la información del jugador para agregarlo al torneo.
+            {player ? "Actualiza los datos del jugador." : "Completa la información del jugador para agregarlo al torneo."}
           </p>
         </header>
 
-        <PlayerForm onClose={onClose} torneoId={torneoId}/>
+        <PlayerForm onClose={onClose} torneoId={torneoId} player={player}/>
       </div>
     </div>
   );

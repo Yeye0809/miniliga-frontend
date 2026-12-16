@@ -11,6 +11,7 @@ export interface PlayerResponse{
     yellowCards ?: number;
     redCards ?: number;
     torneoId?: number;
+    activo?: boolean;
 
 }
 

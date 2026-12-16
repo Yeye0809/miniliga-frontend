@@ -2,16 +2,20 @@
 import { useEffect, useState } from 'react';
 import { EquipoGrid } from '../../team/components/TeamGrid';
 import { TeamForm } from '../../team/components/TeamForm/TeamForm';
+import { TeamDetailsModal } from '../../team/components/TeamDetailsModal';
 
 import './TeamPage.css';
 import { useTournament } from '../../context/useTournament';
 import { useNavigate } from "react-router-dom";
 import { getTournamentMatches } from "../../matches/actions/getUpcomingMatches";
+import { getCoachesByTournament } from "../../team/actions/manageTeam";
+import type { CoachResponse } from "../../coach/interfaces/coach.interface";
+import type { TeamResponse } from "../../team/interfaces/team.interface";
 
 
 export function TeamPage(){
 
-    const {reLoadTeams, reLoadPlayers, reloadTournament, torneoId, teams, players, setTeams, tournament } = useTournament();
+    const {reLoadTeams, reLoadPlayers, reloadTournament, torneoId, teams, players, setTeams, setPlayers, tournament } = useTournament();
     const navigate = useNavigate();
 
     const [search, setSearch] = useState('');
@@ -19,13 +23,16 @@ export function TeamPage(){
     const [loadError, setLoadError] = useState("");
     const [partidosIniciados, setPartidosIniciados] = useState(false);
     const [cargandoLimites, setCargandoLimites] = useState(true);
+    const [selectedTeam, setSelectedTeam] = useState<TeamResponse | null>(null);
+    const [coaches, setCoaches] = useState<CoachResponse[]>([]);
     
     useEffect(()=>{      
         let active = true;
-        Promise.all([reLoadTeams(), reLoadPlayers(), reloadTournament(), getTournamentMatches(torneoId)])
-            .then(([, , , partidos]) => {
+        Promise.all([reLoadTeams(), reLoadPlayers(), reloadTournament(), getTournamentMatches(torneoId), getCoachesByTournament(torneoId)])
+            .then(([, , , partidos, loadedCoaches]) => {
                 if (active) {
                     setPartidosIniciados(partidos.length > 0);
+                    setCoaches(loadedCoaches);
                     setLoadError("");
                 }
             })
@@ -38,9 +45,10 @@ export function TeamPage(){
         return () => { active = false; };
     },[torneoId, reLoadTeams, reLoadPlayers, reloadTournament])
 
-    const filteredTeams = teams.filter( team => team.nombre.toLowerCase().includes(search.toLowerCase()));
+    const filteredTeams = teams.filter( team => team.activo !== false && team.nombre.toLowerCase().includes(search.toLowerCase()));
     const tournamentIsCurrent = tournament?.id === torneoId;
-    const limiteDeEquiposAlcanzado = tournament !== null && teams.length >= tournament.cantidadEquipos;
+    const equiposActivos = teams.filter((team) => team.activo !== false);
+    const limiteDeEquiposAlcanzado = tournament !== null && equiposActivos.length >= tournament.cantidadEquipos;
     const bloquearAgregarEquipo = cargandoLimites || Boolean(loadError) || !tournamentIsCurrent || partidosIniciados || limiteDeEquiposAlcanzado;
    
     if( !torneoId ){
@@ -74,7 +82,7 @@ export function TeamPage(){
                 ? "Cargando límite de equipos…"
                 : partidosIniciados
                     ? "No se pueden agregar equipos porque los partidos ya fueron iniciados."
-                    : `${teams.length} de ${tournament.cantidadEquipos} equipos registrados.`}
+                    : `${equiposActivos.length} de ${tournament.cantidadEquipos} equipos registrados.`}
         </p>
 
         <div className="search-bar">
@@ -98,7 +106,29 @@ export function TeamPage(){
             )
         }
 
-        <EquipoGrid teams={filteredTeams} players={players}/>
+        <EquipoGrid teams={filteredTeams} players={players} onTeamSelect={setSelectedTeam}/>
+
+        {selectedTeam && <TeamDetailsModal
+            team={selectedTeam}
+            players={players.filter((player) => player.equipo === selectedTeam.nombre)}
+            coach={coaches.find((coach) => coach.equipoId === selectedTeam.id)}
+            torneoId={torneoId}
+            onClose={() => setSelectedTeam(null)}
+            onTeamUpdated={(updatedTeam, previousName) => {
+                setTeams((currentTeams) => currentTeams.map((team) => team.id === updatedTeam.id ? updatedTeam : team));
+                setPlayers((currentPlayers) => currentPlayers.map((player) => (
+                    player.equipo === previousName ? { ...player, equipo: updatedTeam.nombre } : player
+                )));
+                setCoaches((currentCoaches) => currentCoaches.map((coach) => (
+                    coach.equipoId === updatedTeam.id ? { ...coach, equipo: updatedTeam.nombre } : coach
+                )));
+                setSelectedTeam(updatedTeam);
+            }}
+            onTeamDeactivated={(teamId) => {
+                setTeams((currentTeams) => currentTeams.filter((team) => team.id !== teamId));
+                setSelectedTeam(null);
+            }}
+        />}
 
     </main>
     )
