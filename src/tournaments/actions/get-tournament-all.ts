@@ -1,8 +1,7 @@
-import { mockTournaments } from "../../data/mockData";
-import { readMockCollection } from "../../data/mockStore";
 import type { TournamentResponse } from "../interfaces/Tournament.response";
+import { getTournamentCollection } from "./tournamentStorage";
 
 export const getTournamentAll = async() : Promise<TournamentResponse[]>=>{
-    return readMockCollection("tournaments", mockTournaments)
+    return getTournamentCollection()
         .filter((tournament) => tournament.activo !== false);
 }

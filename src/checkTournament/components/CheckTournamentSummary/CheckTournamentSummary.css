@@ -225,28 +225,6 @@
   font-weight: 700;
 }
 
-.summary-footer {
-  margin-top: 24px;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.footer-stat {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 12px 18px;
-  color: var(--color-white);
-}
-
-.footer-stat strong {
-  color: var(--color-green);
-  font-size: 1.15rem;
-}
-
 @media (max-width: 900px) {
   .summary-grid {
     grid-template-columns: repeat(2, minmax(180px, 1fr));

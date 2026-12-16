@@ -1,12 +1,13 @@
-import { mockMatches, mockTeams, mockTournaments } from "../../data/mockData";
+import { mockMatches, mockTeams } from "../../data/mockData";
 import { nextMockId, readMockCollection, writeMockCollection } from "../../data/mockStore";
 import type { TeamRequest, TeamResponse } from "../interfaces/team.interface";
+import { getTournamentCollection } from "../../tournaments/actions/tournamentStorage";
 
 
 export const createTeam = async ( teamData : TeamRequest)  => {
     const teams = readMockCollection("teams", mockTeams);
-    const tournament = readMockCollection("tournaments", mockTournaments)
-        .find((item) => item.id === teamData.torneo);
+    const tournament = getTournamentCollection()
+        .find((item) => item.id === teamData.torneo && item.activo !== false);
     if (!tournament) {
         throw new Error("No se puede crear un equipo para un torneo inexistente.");
     }

@@ -1,10 +1,12 @@
 
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import { useTournament } from '../../context/useTournament';
 import './sideBar.css';
 
 export function SideBar(){
     const [isOpen, setIsOpen] = useState(false);
+    const { tournament } = useTournament();
 
     const closeSidebar = () => setIsOpen(false);
 
@@ -65,7 +67,7 @@ export function SideBar(){
 
             <div className="tournament-code-card">
             <p className="code-label">Código del torneo</p>
-            <p className="code-value">7X8J-9K2L</p>
+            <p className="code-value">{tournament?.codigo ?? "Cargando…"}</p>
             <button className="share-btn" type="button">
                 <svg viewBox="0 0 24 24" fill="none" width="15" height="15"><circle cx="6" cy="12" r="2.2" stroke="currentColor" strokeWidth="1.6"/><circle cx="17" cy="6" r="2.2" stroke="currentColor" strokeWidth="1.6"/><circle cx="17" cy="18" r="2.2" stroke="currentColor" strokeWidth="1.6"/><path d="M8 11l7-3.8M8 13l7 3.8" stroke="currentColor" strokeWidth="1.6"/></svg>
                 Compartir

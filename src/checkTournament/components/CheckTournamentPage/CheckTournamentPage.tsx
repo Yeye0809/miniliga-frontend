@@ -1,10 +1,29 @@
+import { useState } from 'react';
 import { NavBar } from '../../../home/components/navbar/NavBar';
 import { CheckTournamentSearch } from '../CheckTournamentSearch/CheckTournamentSearch';
 import { CheckTournamentSummary } from '../CheckTournamentSummary/CheckTournamentSummary';
-import { tournamentSummaryMock } from '../../actions/checkTournament';
+import { getTournamentSummaryByCode } from '../../actions/checkTournament';
+import type { TournamentSummaryData } from '../../interfaces/checkTournament.interface';
 import './CheckTournamentPage.css';
 
 export function CheckTournamentPage() {
+  const [tournament, setTournament] = useState<TournamentSummaryData | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  async function handleSearch(code: string) {
+    setLoading(true);
+    setError('');
+    setTournament(null);
+    try {
+      setTournament(await getTournamentSummaryByCode(code));
+    } catch (searchError: unknown) {
+      setError(searchError instanceof Error ? searchError.message : 'No se pudo consultar el torneo.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <div className="check-tournament-page">
       <NavBar />
@@ -15,9 +34,10 @@ export function CheckTournamentPage() {
           Encuentra tu competencia y revisa su resumen completo
         </h1>
 
-        <CheckTournamentSearch />
+        <CheckTournamentSearch onSearch={handleSearch} loading={loading} />
 
-        <CheckTournamentSummary tournament={tournamentSummaryMock} />
+        {error && <p role="alert">{error}</p>}
+        {tournament && <CheckTournamentSummary tournament={tournament} />}
       </main>
     </div>
   );

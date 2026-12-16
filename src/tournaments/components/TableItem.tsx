@@ -26,7 +26,7 @@ export const TableItem = ({tournament} : TournamentProps) => {
         <td>{tournament.fechaInicio}</td>
         <td>{tournament.fechaFin}</td>
         <td><span className={`badge ${statusBadgeClass[estado]}`}>{statusLabel[estado]}</span></td>
-        <td>{tournament.id}</td>
+        <td>{tournament.codigo}</td>
     </tr>
   )
 }

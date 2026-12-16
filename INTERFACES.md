@@ -44,7 +44,6 @@ Documento de consulta independiente: no se importa desde el código ni participa
 | `yellowCards` | `number` (opcional) |
 | `redCards` | `number` (opcional) |
 | `torneoId` | `number` (opcional) |
-| `activo` | `boolean` (opcional) |
 
 `PlayerRequest` describe los datos del formulario de registro:
 
@@ -88,6 +87,7 @@ Alias usados por los campos del torneo:
 | Campo | Tipo |
 |---|---|
 | `id` | `number` |
+| `codigo` | `string` (único entre los torneos guardados; formato `XXXX-XXXX-XXXX`) |
 | `nombre` | `string` |
 | `fechaInicio` | `string` |
 | `fechaFin` | `string` |
@@ -143,7 +143,7 @@ Alias de estado y fase:
 | `EquipoPosicion` | `src/standings/interfaces/standings.interface.ts`; estadísticas de un equipo en la tabla. | `nombre: string`, `pj: number`, `g: number`, `e: number`, `p: number`, `gf: number`, `gc: number`, `dg: number`, `puntos: number`. |
 | `GrupoPosicion` | `src/standings/interfaces/standings.interface.ts`; una tabla identificada por grupo o liga. | `nombre: string`, `equipos: EquipoPosicion[]`. |
 | `TopScorer` | `src/topScorers/interfaces/topScorer.interface.ts`; resumen de un goleador. | `nombre: string`, `apellido: string`, `equipo: string`, `goles: number`. |
-| `TournamentSummaryData` | `src/checkTournament/interfaces/checkTournament.interface.ts`; resumen público de torneo. | `name: string`, `code: string`, `organizer: string`, `startDate: string`, `endDate: string`, `playedMatches: number`, `upcomingMatches: number`, `topScorers: TopScorer[]`. |
+| `TournamentSummaryData` | `src/checkTournament/interfaces/checkTournament.interface.ts`; resumen público de torneo. | `name: string`, `code: string`, `startDate: string`, `endDate: string`, `playedMatches: number`, `upcomingMatches: Partido[]`, `matchHistory: Partido[]`, `topScorers: TopScorer[]`. |
 | `MockUser` | `src/auth/mockAuth.ts`; datos públicos del usuario de autenticación local. | `firstName: string`, `lastName: string`, `identityNumber: string`, `phone: string`, `email: string`. |
 | `StoredUser` | `src/auth/mockAuth.ts`; usuario guardado localmente; extiende `MockUser`. | Agrega `salt: string` y `passwordHash: string`. |
 

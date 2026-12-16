@@ -1,9 +1,9 @@
-import { mockTournaments } from "../../data/mockData";
-import { readMockCollection, writeMockCollection } from "../../data/mockStore";
+import { writeMockCollection } from "../../data/mockStore";
 import type { TournamentResponse } from "../interfaces/Tournament.response";
+import { getTournamentCollection } from "./tournamentStorage";
 
 export async function deactivateTournament(torneoId: number): Promise<TournamentResponse> {
-  const tournaments = readMockCollection("tournaments", mockTournaments);
+  const tournaments = getTournamentCollection();
   const tournament = tournaments.find((candidate) =>
     candidate.id === torneoId && candidate.activo !== false,
   );

@@ -5,47 +5,7 @@ import type { CoachResponse } from "../coach/interfaces/coach.interface";
 import type { TeamResponse } from "../team/interfaces/team.interface";
 import type { TournamentResponse } from "../tournaments/interfaces/Tournament.response";
 
-export const mockTournaments: TournamentResponse[] = [
-  {
-    id: 1,
-    nombre: "Copa Barrio Fútbol 7",
-    descripcion: "Torneo de fútbol 7 con fase de grupos y eliminatorias.",
-    fechaInicio: "2026-10-12",
-    fechaFin: "2026-11-28",
-    activo: true,
-    estado: "ACTIVO",
-    cantidadEquipos: 8,
-    modalidad: "futbol-7",
-    faseGruposEliminatorias: true,
-    tipoLiga: false,
-  },
-  {
-    id: 2,
-    nombre: "Liga Juvenil del Norte",
-    descripcion: "Competencia juvenil para equipos de la zona norte.",
-    fechaInicio: "2026-09-01",
-    fechaFin: "2026-12-10",
-    activo: true,
-    estado: "ACTIVO",
-    cantidadEquipos: 16,
-    modalidad: "futbol-11",
-    faseGruposEliminatorias: false,
-    tipoLiga: true,
-  },
-  {
-    id: 3,
-    nombre: "Copa de Verano",
-    descripcion: "Edición anterior de la copa local.",
-    fechaInicio: "2026-01-10",
-    fechaFin: "2026-02-20",
-    activo: false,
-    estado: "FINALIZADO",
-    cantidadEquipos: 8,
-    modalidad: "futbol-5",
-    faseGruposEliminatorias: true,
-    tipoLiga: false,
-  },
-];
+export const mockTournaments: TournamentResponse[] = [];
 
 export const mockTeams: TeamResponse[] = [
   { id: 1, nombre: "Los del Barrio", torneo: "1", entrenador: "Juan Pablo" },

@@ -5,6 +5,7 @@ export type TournamentModality = 'futbol-5' | 'futbol-7' | 'futbol-8' | 'futbol-
 
 export interface TournamentResponse{
   id : number;
+  codigo: string;
   nombre : string;
   fechaInicio : string;
   fechaFin : string;

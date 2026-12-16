@@ -22,11 +22,13 @@ export const TournamentBracket = ({ tournaments } : TournamentsProps) => {
           </tr>
         </thead>
         <tbody>
-          {
-            tournaments.map( tourn => (
+          {tournaments.length > 0 ? tournaments.map( tourn => (
               <TableItem key={tourn.id} tournament={tourn}/>
-            ))
-          }
+            )) : (
+              <tr>
+                <td colSpan={6}>No hay torneos activos registrados.</td>
+              </tr>
+            )}
         </tbody>
       
       </table>

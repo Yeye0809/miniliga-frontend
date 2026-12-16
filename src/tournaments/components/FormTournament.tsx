@@ -20,6 +20,7 @@ export const FormTournament = ({onTournamentCreate} : Props) => {
         tipoLiga: false,
     })
     const [error, setError] = useState("");
+    const [createdCode, setCreatedCode] = useState("");
 
     const handleChange = (  e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement> ) =>{
         const {name, value} = e.target;
@@ -89,11 +90,13 @@ export const FormTournament = ({onTournamentCreate} : Props) => {
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setError("");
+        setCreatedCode("");
 
         try {
             const tournamentCreated = await CreateTournament(form);
 
             onTournamentCreate((tournamentCurrent) => [...tournamentCurrent, tournamentCreated]);
+            setCreatedCode(tournamentCreated.codigo);
 
             setForm({
                 nombre: '',
@@ -235,6 +238,7 @@ export const FormTournament = ({onTournamentCreate} : Props) => {
             </svg>
             Crear torneo
         </button>
+        {createdCode && <p role="status">Torneo creado. Código de consulta: <strong>{createdCode}</strong></p>}
         {error && <p role="alert">{error}</p>}
 
     </form>
